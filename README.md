@@ -1,0 +1,2 @@
+# bgn.go.id
+SPPG PANDEGLANG MAJASARI 2
