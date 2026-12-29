@@ -6,25 +6,27 @@
   <title>Login Portal Absensi - SPPG Pandeglang Majasari Saruni 2</title>
   <meta name="description" content="Masuk Portal Absensi Relawan SPPG Pandeglang Majasari Saruni 2 (BGN). Masukkan email terdaftar untuk absen masuk & pulang.">
 
-  <!-- Open Graph / WhatsApp Link Preview (Tampilan Login) -->
+  <!-- Open Graph / WhatsApp Link Preview (invxous/bgn.go.id) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Portal Login Absensi SPPG">
-  <meta property="og:url" content="https://invxous.github.io/absen-sppg-pdg-sar/">
+  <meta property="og:url" content="https://invxous.github.io/bgn.go.id/">
   <meta property="og:title" content="Login Portal Absensi • SPPG Pandeglang Majasari Saruni 2">
   <meta property="og:description" content="Halaman Masuk Relawan & Admin — Badan Gizi Nasional (MBG). Verifikasi email terdaftar, foto 3:4 langsung, dan GPS WIB.">
-  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png">
-  <meta property="og:image:alt" content="Logo Badan Gizi Nasional - Login Portal Absensi SPPG">
+  <meta property="og:image" content="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
+  <meta property="og:image:secure_url" content="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pratinjau Login Portal Absensi SPPG Pandeglang Majasari Saruni 2">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Login Portal Absensi • SPPG Pandeglang Majasari Saruni 2">
   <meta name="twitter:description" content="Halaman Masuk Relawan & Admin — Badan Gizi Nasional (MBG).">
-  <meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png">
+  <meta name="twitter:image" content="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
 
-  <link rel="icon" type="image/png" sizes="32x32" href="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png">
-  <link rel="apple-touch-icon" href="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png">
+  <link rel="icon" type="image/svg+xml" href="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
+  <link rel="apple-touch-icon" href="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
@@ -304,10 +306,7 @@
     input, select { width: 100%; padding: clamp(8px, 1vw, 11px) clamp(10px, 1.2vw, 13px); margin-bottom: 14px; border: 1px solid #c5d1df; border-radius: 8px; font-size: var(--fs-base); background: #fff; color: var(--mbg-text); }
     input:focus, select:focus { outline: none; border-color: var(--mbg-navy-2); box-shadow: 0 0 0 3px rgba(15, 52, 115, 0.14); }
 
-    input.time-24-input {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.05em;
-    }
+    input.time-24-input { font-variant-numeric: tabular-nums; letter-spacing: 0.05em; }
 
     button { width: 100%; padding: clamp(9.5px, 1.1vw, 12px) 14px; border: none; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: var(--fs-base); transition: transform 0.08s ease, filter 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
     button:active:not(:disabled) { transform: scale(0.99); }
@@ -323,29 +322,16 @@
 
     .btn-daftar-akun,
     .btn-divisi-baru,
-    .btn-pengaturan-divisi {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .btn-pengaturan-divisi { display: inline-flex; align-items: center; gap: 6px; }
     .btn-daftar-akun svg,
     .btn-divisi-baru svg,
-    .btn-pengaturan-divisi svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      display: block;
-    }
+    .btn-pengaturan-divisi svg { width: 16px; height: 16px; flex-shrink: 0; display: block; }
     .btn-daftar-akun.is-active,
     .btn-divisi-baru.is-active,
     .btn-pengaturan-divisi.is-active,
     .btn-daftar-akun:active,
     .btn-divisi-baru:active,
-    .btn-pengaturan-divisi:active {
-      background: var(--mbg-navy);
-      color: #ffffff;
-      border-color: var(--mbg-navy);
-    }
+    .btn-pengaturan-divisi:active { background: var(--mbg-navy); color: #ffffff; border-color: var(--mbg-navy); }
 
     .action-btns { display: inline-flex; gap: 5px; flex-wrap: nowrap; justify-content: center; align-items: center; }
 
@@ -373,45 +359,24 @@
     .email-suggest-item:hover { background: rgba(11, 31, 68, 0.05); color: rgba(0, 0, 0, 0.72); }
 
     .status-box {
-      background: #f2e4c7;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      text-align: center;
-      margin-bottom: 16px;
-      border: 1px solid #e5d2a7;
+      background: #f2e4c7; padding: 16px; border-radius: var(--radius-md);
+      text-align: center; margin-bottom: 16px; border: 1px solid #e5d2a7;
       border-left: 5px solid var(--mbg-gold);
     }
     .rule-note {
-      font-size: var(--fs-sm);
-      color: var(--mbg-navy);
-      background: #f4f5f7;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-top: 10px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.45;
+      font-size: var(--fs-sm); color: var(--mbg-navy); background: #f4f5f7;
+      border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px;
+      margin-top: 10px; font-variant-numeric: tabular-nums; line-height: 1.45;
     }
     .early-countdown-box {
-      margin: 0 0 14px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--mbg-red-soft);
-      border: 1.5px solid #e58e8e;
-      border-left: 5px solid var(--mbg-red);
-      color: var(--mbg-red);
-      text-align: center;
-      font-size: var(--fs-sm);
-      font-weight: 700;
-      line-height: 1.45;
+      margin: 0 0 14px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--mbg-red-soft); border: 1.5px solid #e58e8e;
+      border-left: 5px solid var(--mbg-red); color: var(--mbg-red);
+      text-align: center; font-size: var(--fs-sm); font-weight: 700; line-height: 1.45;
     }
     .early-countdown-timer {
-      display: block;
-      margin-top: 4px;
-      font-size: clamp(18px, 2vw, 24px);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      font-variant-numeric: tabular-nums;
+      display: block; margin-top: 4px; font-size: clamp(18px, 2vw, 24px);
+      font-weight: 900; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
     }
     .note { font-size: var(--fs-sm); color: var(--mbg-muted); text-align: center; margin: 18px 0 0; }
 
@@ -439,14 +404,9 @@
     .time-late { color: var(--mbg-red); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .bukti-box {
-      margin: 14px 0 16px;
-      padding: 14px;
-      border: 1.5px dashed var(--mbg-gold);
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      text-align: center;
+      margin: 14px 0 16px; padding: 14px; border: 1.5px dashed var(--mbg-gold);
+      border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: center;
     }
     .bukti-box img.preview-lg { width: 180px; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: center 15%; border-radius: 10px; border: 1px solid var(--mbg-border); cursor: pointer; }
     .bukti-area { font-size: var(--fs-sm); font-weight: 700; color: var(--mbg-navy); margin-top: 10px; line-height: 1.35; }
@@ -456,9 +416,7 @@
     .verif-square-box {
       width: 100%; aspect-ratio: 3 / 4; margin: 10px 0 12px; padding: 14px;
       border: 2px dashed var(--mbg-gold); border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; overflow: hidden;
     }
     .verif-square-box img.preview-sq { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; border-radius: 10px; border: 1px solid var(--mbg-border); cursor: pointer; }
@@ -467,97 +425,45 @@
     .verif-profile-icon svg { width: 42px; height: 42px; }
     .verif-placeholder-text { font-size: var(--fs-base); font-weight: 800; color: var(--mbg-navy); letter-spacing: 0.2px; }
 
-    /* OVERLAY KAMERA FULLSCREEN ALA SCREENSHOT (3:4, TANPA GALERI) */
     .cam-overlay {
-      position: fixed; inset: 0; z-index: 4200;
-      background: #0d0f12; color: #ffffff;
+      position: fixed; inset: 0; z-index: 4200; background: #0d0f12; color: #ffffff;
       display: flex; flex-direction: column; justify-content: space-between;
       user-select: none; -webkit-user-select: none;
     }
-    .cam-top-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 18px; background: #16181c;
-    }
+    .cam-top-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #16181c; }
     .cam-icon-btn {
-      width: 44px; height: 44px; border-radius: 999px;
-      background: transparent; color: #ffffff; border: none;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 22px; cursor: pointer; padding: 0;
+      width: 44px; height: 44px; border-radius: 999px; background: transparent; color: #ffffff; border: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; padding: 0;
     }
     .cam-icon-btn.is-on { color: #facc15; background: rgba(250, 204, 21, 0.14); }
-    .cam-stage {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 10px 12px; gap: 14px; background: #0d0f12; overflow: hidden;
-    }
+    .cam-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; gap: 14px; background: #0d0f12; overflow: hidden; }
     .cam-viewfinder-34 {
-      position: relative; width: min(100%, 420px); aspect-ratio: 3 / 4;
-      max-height: 100%; border-radius: 14px; overflow: hidden;
-      background: #1a1d22; border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      position: relative; width: min(100%, 420px); aspect-ratio: 3 / 4; max-height: 100%; border-radius: 14px; overflow: hidden;
+      background: #1a1d22; border: 1.5px solid rgba(255, 255, 255, 0.16); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
-    .cam-viewfinder-34 video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .cam-viewfinder-34 video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cam-viewfinder-34 video.mirrored { transform: scaleX(-1); }
-    .cam-zoom-row {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(28, 31, 36, 0.9); padding: 5px 8px; border-radius: 999px;
-    }
-    .cam-zoom-btn {
-      width: 34px; height: 34px; border-radius: 999px; border: none; padding: 0;
-      background: #2b2f36; color: #e5e7eb; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .cam-zoom-row { display: inline-flex; align-items: center; gap: 8px; background: rgba(28, 31, 36, 0.9); padding: 5px 8px; border-radius: 999px; }
+    .cam-zoom-btn { width: 34px; height: 34px; border-radius: 999px; border: none; padding: 0; background: #2b2f36; color: #e5e7eb; font-size: 12px; font-weight: 700; cursor: pointer; }
     .cam-zoom-btn.is-active { background: #ffffff; color: #111827; }
-    .cam-bottom-bar {
-      background: #16181c; padding: 14px 20px 26px;
-      display: flex; flex-direction: column; align-items: center; gap: 16px;
-    }
-    .cam-caption {
-      font-size: 13px; font-weight: 600; color: #e5e7eb; letter-spacing: 0.01em;
-    }
-    .cam-controls-row {
-      width: 100%; max-width: 400px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
+    .cam-bottom-bar { background: #16181c; padding: 14px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .cam-caption { font-size: 13px; font-weight: 600; color: #e5e7eb; letter-spacing: 0.01em; }
+    .cam-controls-row { width: 100%; max-width: 400px; display: flex; align-items: center; justify-content: space-between; }
     .cam-side-spacer { width: 48px; height: 48px; }
-    .cam-shutter-btn {
-      width: 74px; height: 74px; border-radius: 999px; padding: 0;
-      background: #ffffff; border: 4px solid #6b7280;
-      box-shadow: 0 0 0 3px #ffffff inset; cursor: pointer;
-    }
+    .cam-shutter-btn { width: 74px; height: 74px; border-radius: 999px; padding: 0; background: #ffffff; border: 4px solid #6b7280; box-shadow: 0 0 0 3px #ffffff inset; cursor: pointer; }
     .cam-shutter-btn:active { transform: scale(0.93); }
-    .cam-flip-btn {
-      width: 48px; height: 48px; border-radius: 999px; padding: 0;
-      background: #2b2f36; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.14);
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .cam-flip-btn { width: 48px; height: 48px; border-radius: 999px; padding: 0; background: #2b2f36; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.14); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 30, 73, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
     .modal-card { background: #fff; max-width: 440px; width: 100%; padding: 22px; border-radius: var(--radius-lg); border-top: 4px solid var(--mbg-gold); text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); max-height: 92vh; overflow-y: auto; }
     .modal-card.modal-wide { max-width: 680px; }
 
-    #modalExportOptions .modal-card {
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-top: 4px solid var(--mbg-gold);
-    }
-
-    #modalJadwalDivisi .modal-card {
-      background: #ffffff;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid var(--mbg-border);
-      border-top: 4px solid var(--mbg-gold);
-    }
+    #modalExportOptions .modal-card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.75); border-top: 4px solid var(--mbg-gold); }
+    #modalJadwalDivisi .modal-card { background: #ffffff; border: 1px solid var(--mbg-border); border-top: 4px solid var(--mbg-gold); }
     #modalJadwalDivisi .sched-row { position: relative; display: block; padding: 12px 48px 12px 12px; background: var(--mbg-surface); }
     #modalJadwalDivisi .sched-row-body { display: grid; grid-template-columns: 1fr 120px 92px; gap: 8px; align-items: center; }
     #modalJadwalDivisi .sched-row-body > div:nth-child(2) > label.sched-sub,
-    #modalJadwalDivisi .sched-row-body > div:nth-child(3) > label.sched-sub {
-      display: block;
-      text-align: center;
-    }
+    #modalJadwalDivisi .sched-row-body > div:nth-child(3) > label.sched-sub { display: block; text-align: center; }
     #modalJadwalDivisi .sched-night-row { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--mbg-border); font-size: var(--fs-xs); color: var(--mbg-navy); font-weight: 700; }
     #modalJadwalDivisi .sched-night-row input.time-24-input { width: auto; min-width: 112px; margin: 0; padding: 5px 8px; }
     #modalJadwalDivisi .sched-tolerance-info { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--mbg-navy-2); background: var(--mbg-surface); border: 1px solid var(--mbg-border); border-left: 3px solid var(--mbg-navy); border-radius: 6px; padding: 7px 10px; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -680,7 +586,7 @@
 <div id="appContainer" class="container auth-mode">
   <header class="app-top-header">
     <div class="logo-bgn-wrap">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png" alt="Logo BGN" width="76" height="76" onerror="this.classList.add('hidden'); $('logoBgnFallback').classList.remove('hidden');">
+      <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" width="76" height="76" onerror="this.classList.add('hidden'); $('logoBgnFallback').classList.remove('hidden');">
       <div id="logoBgnFallback" class="logo-fallback hidden">BGN</div>
     </div>
     <div class="app-unit-heading">SPPG Pandeglang Majasari Saruni 2</div>
@@ -693,7 +599,7 @@
         <section id="formLogin" class="auth-pane" aria-label="Login Relawan">
           <header class="brand-header">
             <div class="logo-wrap">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png" alt="Logo BGN" onerror="this.style.display='none'">
+              <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" onerror="this.style.display='none'">
             </div>
             <h1 class="brand-title">SPPG Pandeglang Majasari Saruni 2</h1>
             <p class="brand-portal-label">Portal Absensi</p>
@@ -745,7 +651,7 @@
         <section id="formAdminLogin" class="auth-pane is-hidden-pane" aria-label="Portal Admin">
           <header class="brand-header">
             <div class="logo-wrap">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Badan_Gizi_Nasional_(2024).png" alt="Logo BGN" onerror="this.style.display='none'">
+              <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" onerror="this.style.display='none'">
             </div>
             <h1 class="brand-title">SPPG Pandeglang</h1>
             <p class="brand-sub-gold">Majasari Saruni 2</p>
@@ -1589,128 +1495,63 @@
   }
 
   function stopKameraLiveStream() {
-    if (camStream) {
-      camStream.getTracks().forEach(t => t.stop());
-      camStream = null;
-    }
-    const video = $('camLiveVideo');
-    if (video) video.srcObject = null;
-    camTorchOn = false;
-    $('btnCamTorch')?.classList.remove('is-on');
+    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    const video = $('camLiveVideo'); if (video) video.srcObject = null;
+    camTorchOn = false; $('btnCamTorch')?.classList.remove('is-on');
   }
-
-  function tutupKameraLive() {
-    stopKameraLiveStream();
-    $('cameraLiveOverlay')?.classList.add('hidden');
-  }
-
+  function tutupKameraLive() { stopKameraLiveStream(); $('cameraLiveOverlay')?.classList.add('hidden'); }
   async function startKameraLiveStream() {
     stopKameraLiveStream();
     const video = $('camLiveVideo');
-    if (!navigator.mediaDevices?.getUserMedia || !video) {
-      throw new Error('Kamera live tidak didukung browser ini.');
-    }
-    const constraints = {
-      audio: false,
-      video: {
-        facingMode: { ideal: currentFacingMode },
-        width: { ideal: 900 },
-        height: { ideal: 1200 },
-        aspectRatio: { ideal: 3 / 4 }
-      }
-    };
-    camStream = await navigator.mediaDevices.getUserMedia(constraints);
-    video.srcObject = camStream;
-    video.classList.toggle('mirrored', currentFacingMode === 'user');
+    if (!navigator.mediaDevices?.getUserMedia || !video) throw new Error('Kamera live tidak didukung browser ini.');
+    camStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 900 }, height: { ideal: 1200 }, aspectRatio: { ideal: 3 / 4 } } });
+    video.srcObject = camStream; video.classList.toggle('mirrored', currentFacingMode === 'user');
     await video.play().catch(() => {});
-    camZoomLevel = 1;
-    $('btnZoom1x')?.classList.add('is-active');
-    $('btnZoom3x')?.classList.remove('is-active');
+    camZoomLevel = 1; $('btnZoom1x')?.classList.add('is-active'); $('btnZoom3x')?.classList.remove('is-active');
   }
-
   async function bukaKameraBawaanHP() {
     $('cameraLiveOverlay')?.classList.remove('hidden');
-    try {
-      await startKameraLiveStream();
-    } catch {
-      tutupKameraLive();
-      showToast("Izinkan akses kamera langsung di browser/HP (galeri dinonaktifkan untuk relawan).", "error", true);
-    }
+    try { await startKameraLiveStream(); } catch { tutupKameraLive(); showToast("Izinkan akses kamera langsung di browser/HP (galeri dinonaktifkan untuk relawan).", "error", true); }
   }
-
-  async function gantiKameraLive() {
-    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-    try {
-      await startKameraLiveStream();
-    } catch {
-      showToast("Gagal mengganti kamera.", "error");
-    }
-  }
-
+  async function gantiKameraLive() { currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user'; try { await startKameraLiveStream(); } catch { showToast("Gagal mengganti kamera.", "error"); } }
   async function toggleKameraTorch() {
     const track = camStream?.getVideoTracks?.()[0];
     if (!track?.applyConstraints) return showToast("Flash tidak didukung pada kamera ini.", "error");
     const next = !camTorchOn;
-    try {
-      await track.applyConstraints({ advanced: [{ torch: next }] });
-      camTorchOn = next;
-      $('btnCamTorch')?.classList.toggle('is-on', camTorchOn);
-    } catch {
-      showToast("Flash tidak tersedia di mode/kamera ini.", "error");
-    }
+    try { await track.applyConstraints({ advanced: [{ torch: next }] }); camTorchOn = next; $('btnCamTorch')?.classList.toggle('is-on', camTorchOn); } catch { showToast("Flash tidak tersedia di mode/kamera ini.", "error"); }
   }
-
   async function setKameraZoom(level) {
     const track = camStream?.getVideoTracks?.()[0];
-    camZoomLevel = level === 3 ? 3 : 1;
-    $('btnZoom1x')?.classList.toggle('is-active', camZoomLevel === 1);
-    $('btnZoom3x')?.classList.toggle('is-active', camZoomLevel === 3);
+    camZoomLevel = level === 3 ? 3 : 1; $('btnZoom1x')?.classList.toggle('is-active', camZoomLevel === 1); $('btnZoom3x')?.classList.toggle('is-active', camZoomLevel === 3);
     if (track?.getCapabilities && track?.applyConstraints) {
       const caps = track.getCapabilities();
-      if (caps.zoom) {
-        const targetZoom = Math.min(caps.zoom.max, Math.max(caps.zoom.min, camZoomLevel));
-        try { await track.applyConstraints({ advanced: [{ zoom: targetZoom }] }); } catch {}
-      }
+      if (caps.zoom) { try { await track.applyConstraints({ advanced: [{ zoom: Math.min(caps.zoom.max, Math.max(caps.zoom.min, camZoomLevel)) }] }); } catch {} }
     }
   }
-
   function jepretFotoLive34() {
     const video = $('camLiveVideo');
     if (!video || !video.videoWidth || !video.videoHeight) return showToast("Kamera belum siap.", "error");
-    const vw = video.videoWidth, vh = video.videoHeight;
     const mirror = currentFacingMode === 'user';
     const shot = encode34CompressedFromSource((ctx, crop, w, h) => {
-      const zoomFactor = camZoomLevel > 1 ? 1.45 : 1;
-      const zw = crop.sw / zoomFactor, zh = crop.sh / zoomFactor;
-      const zx = crop.sx + (crop.sw - zw) / 2, zy = crop.sy + (crop.sh - zh) / 2;
-      ctx.drawImage(video, zx, zy, zw, zh, 0, 0, w, h);
-    }, vw, vh, mirror);
+      const zoomFactor = camZoomLevel > 1 ? 1.45 : 1, zw = crop.sw / zoomFactor, zh = crop.sh / zoomFactor;
+      ctx.drawImage(video, crop.sx + (crop.sw - zw) / 2, crop.sy + (crop.sh - zh) / 2, zw, zh, 0, 0, w, h);
+    }, video.videoWidth, video.videoHeight, mirror);
     pendingAbsenPhotoData = shot.dataUrl;
-    const p = $('nativePhotoPreview');
-    if (p) { p.src = shot.dataUrl; p.classList.remove('hidden'); }
-    $('nativePhotoHint')?.classList.add('hidden');
-    $('btnUlangFoto')?.classList.remove('hidden');
-    $('btnBukaKameraHp')?.classList.add('hidden');
-    setAbsenSaveButtonVisible(true);
-    tutupKameraLive();
+    const p = $('nativePhotoPreview'); if (p) { p.src = shot.dataUrl; p.classList.remove('hidden'); }
+    $('nativePhotoHint')?.classList.add('hidden'); $('btnUlangFoto')?.classList.remove('hidden'); $('btnBukaKameraHp')?.classList.add('hidden');
+    setAbsenSaveButtonVisible(true); tutupKameraLive();
   }
 
   function setAbsenSaveButtonVisible(has) { const b = $('btnSimpanAbsenMasuk'); if (b) { b.classList.toggle('hidden', !has); b.disabled = !has; } }
   function aturUlangFotoAbsen() {
-    pendingAbsenPhotoData = null;
-    $('nativePhotoPreview')?.classList.add('hidden');
-    $('nativePhotoHint')?.classList.remove('hidden');
-    $('btnUlangFoto')?.classList.add('hidden');
-    $('btnBukaKameraHp')?.classList.remove('hidden');
-    setAbsenSaveButtonVisible(false);
-    bukaKameraBawaanHP();
+    pendingAbsenPhotoData = null; $('nativePhotoPreview')?.classList.add('hidden'); $('nativePhotoHint')?.classList.remove('hidden');
+    $('btnUlangFoto')?.classList.add('hidden'); $('btnBukaKameraHp')?.classList.remove('hidden'); setAbsenSaveButtonVisible(false); bukaKameraBawaanHP();
   }
 
   async function resolveAreaNameFromGPS(lat, lon) {
     try {
       const res = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=16`, { headers: { Accept: 'application/json' } }, 4500);
-      const data = await res.json();
-      const addr = data?.address || {};
+      const data = await res.json(), addr = data?.address || {};
       const parts = [addr.village || addr.suburb || addr.hamlet || addr.neighbourhood, addr.city_district || addr.district || addr.municipality, addr.county || addr.city || addr.state_district].filter(Boolean);
       return parts.length ? [...new Set(parts)].slice(0, 3).join(', ') : (data?.display_name ? String(data.display_name).split(',').slice(0, 3).join(',').trim() : 'Lokasi GPS');
     } catch { return 'Lokasi GPS'; }
@@ -1811,8 +1652,7 @@
   };
   const getSchedule = u => { const c = detectDivision(u), d = DIVISION_SCHEDULES[c] || DEFAULT_DIVISION_SCHEDULES.KETUA; return { code: d.isSecurity && u.securityShift === 'MALAM' ? 'MALAM' : 'PAGI', start: (d.isSecurity && u.securityShift === 'MALAM') ? (d.nightStart || '20:00') : d.start, workHours: d.workHours, isSecurity: d.isSecurity, earlyMinutes: d.earlyMinutes ?? EARLY_MINUTES, onTimeMinutes: d.onTimeMinutes ?? LATE_TOLERANCE_MINUTES, lateWindowMinutes: d.lateWindowMinutes ?? LATE_WINDOW_MINUTES, label: formatShiftLabelDisplay(d.name, d.isSecurity, u.securityShift) }; };
   const getRentang = (s, rule = null) => {
-    const m = parseMinutes(s);
-    if (m === null) return '-';
+    const m = parseMinutes(s); if (m === null) return '-';
     const earlyMin = Number.isFinite(Number(rule?.earlyMinutes)) ? Number(rule.earlyMinutes) : EARLY_MINUTES;
     const onTimeMin = Number.isFinite(Number(rule?.onTimeMinutes)) ? Number(rule.onTimeMinutes) : LATE_TOLERANCE_MINUTES;
     return `${toHHMM(m - earlyMin)} – ${toHHMM(m + onTimeMin)}`;
@@ -1824,13 +1664,10 @@
   function saveUsers(users) { safeStorageSet(USERS_STORAGE_KEY, JSON.stringify(users)); pushUsersToCloud(users); return true; }
 
   function getEarlyLockInfo(user) {
-    const sched = getSchedule(user);
-    const earlyMin = Number.isFinite(Number(sched.earlyMinutes)) ? Number(sched.earlyMinutes) : EARLY_MINUTES;
+    const sched = getSchedule(user), earlyMin = Number.isFinite(Number(sched.earlyMinutes)) ? Number(sched.earlyMinutes) : EARLY_MINUTES;
     const startSec = parseSeconds(`${sched.start}:00`) ?? parseSeconds(sched.start);
     if (startSec === null) return { locked: false, secondsLeft: 0, openLabel: sched.start, startLabel: sched.start, sched };
-    const openSec = ((startSec - earlyMin * 60) % 86400 + 86400) % 86400;
-    const { totalSec } = getWIBParts();
-    const win = getWindowMinuteState(sched.start, totalSec, sched);
+    const openSec = ((startSec - earlyMin * 60) % 86400 + 86400) % 86400, { totalSec } = getWIBParts(), win = getWindowMinuteState(sched.start, totalSec, sched);
     if (win.mode === 'ON_TIME' || win.mode === 'LATE') return { locked: false, secondsLeft: 0, openLabel: toHMS(openSec).slice(0, 5), startLabel: sched.start, sched };
     const secondsLeft = ((openSec - totalSec) % 86400 + 86400) % 86400;
     return { locked: win.mode === 'EARLY' && secondsLeft > 0, secondsLeft, openLabel: toHMS(openSec).slice(0, 5), startLabel: sched.start, sched };
@@ -1841,16 +1678,13 @@
     if (!currentUserId || !box || !btnMasuk) { hideAbsenBlockedOverlay(); return; }
     const user = getUsers().find(u => u.id === currentUserId);
     if (!user || user.masuk) { box.classList.add('hidden'); hideAbsenBlockedOverlay(); btnMasuk.disabled = false; btnMasuk.textContent = 'Absen Masuk'; return; }
-    const info = getEarlyLockInfo(user);
-    syncAbsenBlockedOverlay(user, info);
+    const info = getEarlyLockInfo(user); syncAbsenBlockedOverlay(user, info);
     if (info.locked && info.secondsLeft > 0) {
       box.classList.remove('hidden');
       if (txt) txt.textContent = `Absen masuk ditolak — belum waktunya (${info.sched.label}, jadwal ${info.startLabel} WIB). Dibuka pukul ${info.openLabel} WIB:`;
       if (clk) clk.textContent = toHMS(info.secondsLeft);
       btnMasuk.disabled = true; btnMasuk.textContent = `Terkunci (${toHMS(info.secondsLeft)})`;
-    } else {
-      box.classList.add('hidden'); btnMasuk.disabled = false; btnMasuk.textContent = 'Absen Masuk';
-    }
+    } else { box.classList.add('hidden'); btnMasuk.disabled = false; btnMasuk.textContent = 'Absen Masuk'; }
   }
   function startEarlyCountdownLoop() { if (earlyCountdownTimer) clearInterval(earlyCountdownTimer); earlyCountdownTimer = setInterval(syncUserEarlyCountdownUI, 1000); }
 
@@ -2129,8 +1963,7 @@
     const onTimeMin = Number.isFinite(Number(rule?.onTimeMinutes)) ? Number(rule.onTimeMinutes) : LATE_TOLERANCE_MINUTES;
     const lateWinMin = Number.isFinite(Number(rule?.lateWindowMinutes)) ? Number(rule.lateWindowMinutes) : LATE_WINDOW_MINUTES;
     const toMin = hhmm => { const m = String(normalizeTime24(hhmm) || '08:00').match(/^(\d{1,2}):([0-5]\d)$/); return m ? Number(m[1]) * 60 + Number(m[2]) : 480; };
-    const fmt = min => toHHMM(min);
-    const baseStart = toMin(startHHMM);
+    const fmt = min => toHHMM(min), baseStart = toMin(startHHMM);
     const pagiInfo = `Buka ${fmt(baseStart - earlyMin)} • Tepat ${fmt(baseStart)}–${fmt(baseStart + onTimeMin)} • Batas telat ${fmt(baseStart + lateWinMin)} WIB`;
     if (!isSecurity) return pagiInfo;
     const nightStart = toMin(nightHHMM || '20:00');
