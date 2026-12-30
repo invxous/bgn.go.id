@@ -25,8 +25,9 @@
   <meta name="twitter:description" content="Halaman Masuk Relawan & Admin — Badan Gizi Nasional (MBG).">
   <meta name="twitter:image" content="https://invxous.github.io/bgn.go.id/assets/og-login-preview.jpg?v=4">
 
-  <link rel="icon" type="image/svg+xml" href="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
-  <link rel="apple-touch-icon" href="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg">
+  <!-- Logo BGN terpisah dari OG card -->
+  <link rel="icon" type="image/png" href="https://invxous.github.io/bgn.go.id/assets/logo-bgn.png">
+  <link rel="apple-touch-icon" href="https://invxous.github.io/bgn.go.id/assets/logo-bgn.png">
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
@@ -140,7 +141,12 @@
     .auth-shell-viewport.dragging .auth-pane { visibility: visible; }
 
     .brand-header { text-align: center; margin-bottom: 14px; }
-    .logo-wrap { width: 108px; height: 108px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+    .logo-wrap {
+      width: 108px; height: 108px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; overflow: hidden;
+      background: #f8fafc; border: 2px solid rgba(207, 164, 70, 0.45);
+    }
     .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
     .brand-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; color: #0b1f44; text-transform: uppercase; line-height: 1.25; }
     .brand-sub-gold { margin: 4px 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #c59b38; text-transform: uppercase; }
@@ -179,7 +185,7 @@
     .input-action { width: auto; border: none; background: transparent; color: #6b7280; padding: 0 10px; cursor: pointer; display: inline-flex; align-items: center; font-size: 14px; }
 
     .pin-mask-wrap { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
-    .pin-mask-wrap input.pin-secret-input { position: relative; z-index: 2; color: transparent; caret-color: #111827; -webkit-text-fill-color: transparent; background: transparent; }
+    .pin-mask-wrap input.pin-secret-input { position: relative; z-2; color: transparent; caret-color: #111827; -webkit-text-fill-color: transparent; background: transparent; }
     .pin-mask-wrap.is-revealed input.pin-secret-input { color: #111827; -webkit-text-fill-color: #111827; }
     .pin-mask-overlay { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; font-size: 15px; letter-spacing: 0.25em; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pin-mask-wrap.is-revealed .pin-mask-overlay { display: none; }
@@ -227,7 +233,7 @@
     #formAdminLogin .footer-copy { padding: 18px 12px 8px; color: #6b7280; }
 
     header.app-top-header { display: grid; justify-items: center; gap: 6px; padding: 8px 0 16px; margin-bottom: 20px; border-bottom: 1px solid var(--mbg-border); }
-    .logo-bgn-wrap { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+    .logo-bgn-wrap { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: #f8fafc; border: 1.5px solid rgba(207, 164, 70, 0.45); }
     .logo-bgn-wrap img { width: 100%; height: 100%; object-fit: contain; }
     .logo-fallback { font-weight: 800; font-size: clamp(14px, 1.1vw, 16px); color: var(--mbg-navy); }
     .app-unit-heading { font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; color: var(--mbg-navy); letter-spacing: 0.3px; text-align: center; }
@@ -425,36 +431,15 @@
     .verif-profile-icon svg { width: 42px; height: 42px; }
     .verif-placeholder-text { font-size: var(--fs-base); font-weight: 800; color: var(--mbg-navy); letter-spacing: 0.2px; }
 
-    /* OVERLAY KAMERA FALLBACK (TETAP TERSEDIA JIKA DIPANGGIL) */
+    /* OVERLAY KAMERA FALLBACK */
     .cam-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 4200;
-      background: #000000;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
+      position: fixed; inset: 0; z-index: 4200; background: #000000; color: #ffffff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 100vw; height: 100dvh; overflow: hidden; user-select: none; -webkit-user-select: none;
     }
-    .cam-top-bar {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(14px, env(safe-area-inset-top)) 18px 12px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
-    }
+    .cam-top-bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 18px 12px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0)); }
     .cam-top-right { display: flex; align-items: center; gap: 6px; }
-    .cam-icon-btn {
-      width: 42px; height: 42px; border-radius: 999px; background: transparent; color: #ffffff;
-      border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; font-size: 24px; line-height: 1;
-    }
+    .cam-icon-btn { width: 42px; height: 42px; border-radius: 999px; background: transparent; color: #ffffff; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; font-size: 24px; line-height: 1; }
     .cam-icon-btn.is-on { color: #facc15; background: rgba(250, 204, 21, 0.16); }
     .cam-flash-off { position: relative; }
     .cam-flash-off::after { content: ""; position: absolute; width: 24px; height: 2px; background: #ffffff; transform: rotate(-42deg); border-radius: 2px; }
@@ -482,7 +467,7 @@
     .modal-card { background: #fff; max-width: 440px; width: 100%; padding: 22px; border-radius: var(--radius-lg); border-top: 4px solid var(--mbg-gold); text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); max-height: 92vh; overflow-y: auto; }
     .modal-card.modal-wide { max-width: 680px; }
 
-    #modalExportOptions .modal-card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.75); border-top: 4px solid var(--mbg-gold); }
+    #modalExportOptions .modal-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.75); border-top: 4px solid var(--mbg-gold); }
     #modalJadwalDivisi .modal-card { background: #ffffff; border: 1px solid var(--mbg-border); border-top: 4px solid var(--mbg-gold); }
     #modalJadwalDivisi .sched-row { position: relative; display: block; padding: 12px 48px 12px 12px; background: var(--mbg-surface); }
     #modalJadwalDivisi .sched-row-body { display: grid; grid-template-columns: 1fr 120px 92px; gap: 8px; align-items: center; }
@@ -563,15 +548,15 @@
     .toast {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
-      background: rgba(241, 245, 249, 0.25); color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.28);
+      background: rgba(241, 245, 249, 0.92); color: #0f172a; border: 1.5px solid rgba(15, 23, 42, 0.28);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 14px 22px; border-radius: 18px;
       font-size: var(--fs-sm); font-weight: 700; opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease; z-index: 4500; max-width: min(92vw, 420px); min-width: 148px;
       text-align: center; box-shadow: 0 14px 32px rgba(7, 30, 73, 0.16);
     }
     .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .toast.is-success { background: rgba(230, 244, 236, 0.25); border-color: rgba(27, 122, 67, 0.55); color: #052e16; }
-    .toast.is-error { background: rgba(254, 242, 242, 0.25); border-color: rgba(220, 38, 38, 0.55); color: #7f1d1d; }
+    .toast.is-success { background: rgba(230, 244, 236, 0.95); border-color: rgba(27, 122, 67, 0.55); color: #052e16; }
+    .toast.is-error { background: rgba(254, 242, 242, 0.95); border-color: rgba(220, 38, 38, 0.55); color: #7f1d1d; }
     .toast-icon { width: 34px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; line-height: 1; flex-shrink: 0; }
     .toast.is-success .toast-icon { background: #1b7a43; color: #ffffff; box-shadow: 0 4px 12px rgba(27, 122, 67, 0.3); }
     .toast.is-error .toast-icon { background: #dc2626; color: #ffffff; box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35); }
@@ -610,7 +595,7 @@
 <div id="appContainer" class="container auth-mode">
   <header class="app-top-header">
     <div class="logo-bgn-wrap">
-      <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" width="76" height="76" onerror="this.classList.add('hidden'); $('logoBgnFallback').classList.remove('hidden');">
+      <img src="https://invxous.github.io/bgn.go.id/assets/logo-bgn.png" alt="Logo BGN" width="76" height="76" onerror="this.classList.add('hidden'); document.getElementById('logoBgnFallback').classList.remove('hidden');">
       <div id="logoBgnFallback" class="logo-fallback hidden">BGN</div>
     </div>
     <div class="app-unit-heading">SPPG Pandeglang Majasari Saruni 2</div>
@@ -623,7 +608,7 @@
         <section id="formLogin" class="auth-pane" aria-label="Login Relawan">
           <header class="brand-header">
             <div class="logo-wrap">
-              <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" onerror="this.style.display='none'">
+              <img src="https://invxous.github.io/bgn.go.id/assets/logo-bgn.png" alt="Logo BGN" onerror="this.style.display='none'">
             </div>
             <h1 class="brand-title">SPPG Pandeglang Majasari Saruni 2</h1>
             <p class="brand-portal-label">Portal Absensi</p>
@@ -675,7 +660,7 @@
         <section id="formAdminLogin" class="auth-pane is-hidden-pane" aria-label="Portal Admin">
           <header class="brand-header">
             <div class="logo-wrap">
-              <img src="https://invxous.github.io/bgn.go.id/assets/og-login-preview.svg" alt="Logo BGN" onerror="this.style.display='none'">
+              <img src="https://invxous.github.io/bgn.go.id/assets/logo-bgn.png" alt="Logo BGN" onerror="this.style.display='none'">
             </div>
             <h1 class="brand-title">SPPG Pandeglang</h1>
             <p class="brand-sub-gold">Majasari Saruni 2</p>
@@ -699,7 +684,7 @@
                   </svg>
                 </span>
                 <input type="text" id="adminIdInput" placeholder="" aria-label="User ID Admin" autocomplete="off">
-                <button type="button" class="input-action" title="Hapus User ID" onclick="$('adminIdInput').value='';$('adminIdInput').focus();">
+                <button type="button" class="input-action" title="Hapus User ID" onclick="document.getElementById('adminIdInput').value='';document.getElementById('adminIdInput').focus();">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
                     <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -776,7 +761,7 @@
 
     <div id="dashBuktiMasuk" class="bukti-box hidden">
       <div style="font-weight:700; font-size:var(--fs-sm); margin-bottom:8px; color:var(--mbg-navy);">Bukti Absen Masuk Anda (3:4)</div>
-      <img id="dashFotoMasuk" class="preview-lg" alt="Foto Absen Masuk" referrerpolicy="no-referrer" onclick="$('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">
+      <img id="dashFotoMasuk" class="preview-lg" alt="Foto Absen Masuk" referrerpolicy="no-referrer" onclick="document.getElementById('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">
       <div id="dashAreaMasuk" class="bukti-area"></div>
       <div id="dashKoordinatMasuk" class="bukti-coord"></div>
     </div>
@@ -1022,7 +1007,7 @@
       </div>
     </div>
     <div class="checkbox-row">
-      <input type="checkbox" id="newDivTwoShift" onchange="$('newDivNightWrap').classList.toggle('hidden', !this.checked)">
+      <input type="checkbox" id="newDivTwoShift" onchange="document.getElementById('newDivNightWrap').classList.toggle('hidden', !this.checked)">
       <label for="newDivTwoShift">Aktifkan 2 Shift (Pagi &amp; Malam seperti Keamanan)</label>
     </div>
     <div id="newDivNightWrap" class="hidden">
@@ -1120,7 +1105,7 @@
   <div class="modal-card">
     <h3 style="margin:0 0 10px; color:var(--mbg-navy);">Verifikasi</h3>
     <div class="verif-square-box">
-      <img id="nativePhotoPreview" class="preview-sq hidden" alt="Hasil Foto 3:4" onclick="$('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">
+      <img id="nativePhotoPreview" class="preview-sq hidden" alt="Hasil Foto 3:4" onclick="document.getElementById('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">
       <div id="nativePhotoHint" class="verif-placeholder">
         <div class="verif-profile-icon">
           <svg viewBox="0 0 24 24" fill="none">
@@ -1143,7 +1128,7 @@
   </div>
 </div>
 
-<!-- OVERLAY KAMERA FALLBACK (TETAP TERSEDIA JIKA DIPANGGIL) -->
+<!-- OVERLAY KAMERA FALLBACK -->
 <div id="cameraLiveOverlay" class="cam-overlay hidden" role="dialog" aria-modal="true" aria-label="Kamera Absen">
   <div class="cam-top-bar">
     <button id="btnCamBack" type="button" class="cam-icon-btn" title="Kembali" aria-label="Kembali" onclick="handleCamTopBack()">&#8249;</button>
@@ -1522,7 +1507,6 @@
     });
   }
 
-  /* KAMERA BAWAAN HP PENGGUNA */
   function bukaKameraBawaanHP() {
     const inp = $('nativeCameraInput');
     if (!inp) return;
@@ -1550,7 +1534,6 @@
     }
   }
 
-  /* FALLBACK STREAM OVERLAY (JIKA DIPANGGIL MANUAL) */
   function stopKameraLiveStream() {
     if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
     const video = $('camLiveVideo'); if (video) video.srcObject = null;
@@ -1833,7 +1816,7 @@
     const rows = getSortedAdminUsers(all.filter(u => (!q || [u.nama, u.email, u.divisi, u.catatan, u.areaLokasiMasuk].some(v => String(v || '').toLowerCase().includes(q))) && (sf === 'ALL' || u.status === sf)));
     $('adminTableBody').innerHTML = rows.length ? rows.map((u, i) => {
       const sched = getSchedule(u), st = getStatusStyle(u.status), fotoUrl = normalizePhotoUrl(u.fotoMasuk);
-      return `<tr class="${st.row}"><td>${i + 1}</td><td style="text-align:left;font-weight:600;">${escapeHtml(String(u.nama || '').toUpperCase())}</td><td style="text-align:left;">${escapeHtml(String(u.email || '').toLowerCase())}</td><td>${renderDivisionHtml(u.divisi || sched.label, sched.isSecurity, sched.code)}</td><td><div class="sched-stack"><strong>${escapeHtml(sched.start)} WIB</strong><span class="loc-coord">(${escapeHtml(getRentang(sched.start, sched))})</span></div></td><td class="${st.time}">${escapeHtml(u.masuk || '00:00:00')}</td><td>${escapeHtml(u.pulang || '00:00:00')}</td><td>${escapeHtml((u.masuk && u.pulang) ? hitungDurasi(u.masuk, u.pulang) : '00:00:00')}</td><td>${fotoUrl ? `<img src="${escapeHtml(fotoUrl)}" class="thumb" onclick="$('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">` : '-'}</td><td style="text-align:left;"><div class="loc-area">${escapeHtml(u.areaLokasiMasuk || '-')}</div><div class="loc-coord">${escapeHtml(u.lokasiMasuk || '-')}</div></td><td><span class="badge ${st.badge}">${escapeHtml(u.status)}</span></td><td>${escapeHtml(u.catatan || '-')}</td><td><div class="action-btns"><button class="btn-blue btn-sm" type="button" onclick="bukaModalEditPenuh('${escapeHtml(u.id)}')">Penuh</button><button class="btn-red btn-sm" type="button" onclick="hapusUser('${escapeHtml(u.id)}')">Hapus</button></div></td></tr>`;
+      return `<tr class="${st.row}"><td>${i + 1}</td><td style="text-align:left;font-weight:600;">${escapeHtml(String(u.nama || '').toUpperCase())}</td><td style="text-align:left;">${escapeHtml(String(u.email || '').toLowerCase())}</td><td>${renderDivisionHtml(u.divisi || sched.label, sched.isSecurity, sched.code)}</td><td><div class="sched-stack"><strong>${escapeHtml(sched.start)} WIB</strong><span class="loc-coord">(${escapeHtml(getRentang(sched.start, sched))})</span></div></td><td class="${st.time}">${escapeHtml(u.masuk || '00:00:00')}</td><td>${escapeHtml(u.pulang || '00:00:00')}</td><td>${escapeHtml((u.masuk && u.pulang) ? hitungDurasi(u.masuk, u.pulang) : '00:00:00')}</td><td>${fotoUrl ? `<img src="${escapeHtml(fotoUrl)}" class="thumb" onclick="document.getElementById('lightboxImg').src=this.src;toggleModal('modalLightbox',true)">` : '-'}</td><td style="text-align:left;"><div class="loc-area">${escapeHtml(u.areaLokasiMasuk || '-')}</div><div class="loc-coord">${escapeHtml(u.lokasiMasuk || '-')}</div></td><td><span class="badge ${st.badge}">${escapeHtml(u.status)}</span></td><td>${escapeHtml(u.catatan || '-')}</td><td><div class="action-btns"><button class="btn-blue btn-sm" type="button" onclick="bukaModalEditPenuh('${escapeHtml(u.id)}')">Penuh</button><button class="btn-red btn-sm" type="button" onclick="hapusUser('${escapeHtml(u.id)}')">Hapus</button></div></td></tr>`;
     }).join('') : `<tr><td colspan="13" style="padding:18px;color:var(--mbg-muted);">Tidak ada data.</td></tr>`;
     $('statTotal').textContent = all.length; $('statOk').textContent = counts.ok; $('statLate').textContent = counts.late; $('statWait').textContent = counts.wait;
   }
